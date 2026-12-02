@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bienvenue — SNIT</title>
+  <link rel="icon" href="snit.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #f5a623;
+      --dark-gold: #d89020;
+      --blue: #2b7cb8;
+      --dark-blue: #1e5a8a;
+      --yellow-accent: #ffd93d;
+      --dark: #1a1a2e;
+      --light-bg: #f8f9fa;
+      --white: #ffffff;
+      --text-dark: #2c3e50;
+      --text-light: #6c757d;
+      --border: #e0e0e0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      overflow-x: hidden;
+    }
+
+    /* Decorative background pattern */
+    .bg-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      background-image: 
+        repeating-linear-gradient(45deg, var(--blue) 0px, var(--blue) 2px, transparent 2px, transparent 10px),
+        repeating-linear-gradient(-45deg, var(--gold) 0px, var(--gold) 2px, transparent 2px, transparent 10px);
+      z-index: 0;
+    }
+
+    /* Main container */
+    .container {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    /* Welcome section */
+    .welcome-section {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.04);
+      max-width: 1000px;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Left panel - Brand */
+    .brand-panel {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-panel::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .logo-container {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 2rem;
+      animation: fadeIn 0.8s ease-out 0.3s backwards;
+    }
+
+    .logo-container img {
+      max-width: 280px;
+      height: auto;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+      transition: transform 0.3s ease;
+    }
+
+    .logo-container img:hover {
+      transform: scale(1.05);
+    }
+
+    .brand-text {
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 0.8s ease-out 0.5s backwards;
+    }
+
+    .brand-text h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-text p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .decorative-line {
+      width: 60px;
+      height: 3px;
+      background: var(--white);
+      margin: 1.5rem auto;
+      border-radius: 2px;
+    }
+
+    /* Right panel - Content */
+    .content-panel {
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .welcome-header {
+      margin-bottom: 2rem;
+      animation: fadeIn 0.8s ease-out 0.4s backwards;
+    }
+
+    .welcome-header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .welcome-header .subtitle {
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* Features list */
+    .features-list {
+      margin-bottom: 2.5rem;
+      animation: fadeIn 0.8s ease-out 0.6s backwards;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--blue), var(--dark-blue));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(43, 124, 184, 0.3);
+    }
+
+    .feature-icon::before {
+      content: '✓';
+      color: var(--white);
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    /* Button */
+    .btn-container {
+      animation: fadeIn 0.8s ease-out 0.8s backwards;
+    }
+
+    .enter-btn {
+      width: 100%;
+      padding: 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--blue) 0%, var(--dark-blue) 100%);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(43, 124, 184, 0.3);
+    }
+
+    .enter-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .enter-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(43, 124, 184, 0.4);
+    }
+
+    .enter-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .enter-btn:active {
+      transform: translateY(0);
+    }
+
+    .enter-btn.loading {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    /* Loading indicator */
+    .loading-indicator {
+      display: none;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    .loading-indicator.active {
+      display: block;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    /* Security badge */
+    .security-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      padding: 0.75rem;
+      background: var(--light-bg);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      animation: fadeIn 0.8s ease-out 1s backwards;
+    }
+
+    .security-icon {
+      width: 20px;
+      height: 20px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--white);
+    }
+
+    .security-icon::before {
+      content: '🔒';
+      font-size: 0.75rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Fade out transition */
+    .fade-out {
+      animation: fadeOut 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeOut {
+      to { 
+        opacity: 0;
+        transform: scale(0.98);
+      }
+    }
+
+    /* Responsive design */
+    @media (max-width: 968px) {
+      .welcome-section {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-panel {
+        padding: 3rem 2rem;
+      }
+
+      .content-panel {
+        padding: 3rem 2rem;
+      }
+
+      .logo-container img {
+        max-width: 220px;
+      }
+
+      .brand-text h2 {
+        font-size: 1.5rem;
+      }
+
+      .welcome-header h1 {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 1rem;
+      }
+
+      .brand-panel {
+        padding: 2rem 1.5rem;
+      }
+
+      .content-panel {
+        padding: 2rem 1.5rem;
+      }
+
+      .logo-container img {
+        max-width: 180px;
+      }
+
+      .welcome-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .feature-item {
+        font-size: 0.9rem;
+      }
+
+      .enter-btn {
+        font-size: 1rem;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <div class="container" id="container">
+    <div class="welcome-section">
+      <!-- Left Panel - Branding -->
+      <div class="brand-panel">
+        <div class="logo-container">
+          <img src="snit.png" alt="SNIT Logo">
+        </div>
+        <div class="decorative-line"></div>
+        <div class="brand-text">
+          <h2>Société Nationale Immobilière de Tunisie</h2>
+          <p>Excellence et Innovation au service de l'immobilier</p>
+        </div>
+      </div>
+
+      <!-- Right Panel - Content -->
+      <div class="content-panel">
+        <div class="welcome-header">
+          <h1>Plateforme de Maintenance</h1>
+          <p class="subtitle">
+            Accédez à votre espace sécurisé pour gérer et suivre toutes vos opérations de maintenance
+          </p>
+        </div>
+
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <span>Suivi en temps réel des interventions</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <span>Gestion centralisée des équipements</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <span>Rapports et statistiques détaillés</span>
+          </div>
+        </div>
+
+        <div class="btn-container">
+          <button class="enter-btn" onclick="handleEnter()" id="enterBtn">
+            Accéder à la plateforme
+          </button>
+          
+          <div class="loading-indicator" id="loadingIndicator">
+            <div class="spinner"></div>
+            <div class="loading-text">Connexion en cours...</div>
+          </div>
+        </div>
+
+        <div class="security-badge">
+          <div class="security-icon"></div>
+          <span>Connexion sécurisée SSL/TLS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isProcessing = false;
+
+    function handleEnter() {
+      if (isProcessing) return;
+      isProcessing = true;
+
+      const enterBtn = document.getElementById('enterBtn');
+      const loadingIndicator = document.getElementById('loadingIndicator');
+      const container = document.getElementById('container');
+
+      // Show loading state
+      enterBtn.classList.add('loading');
+      enterBtn.textContent = 'Chargement...';
+      
+      setTimeout(() => {
+        enterBtn.style.display = 'none';
+        loadingIndicator.classList.add('active');
+      }, 300);
+
+      // Fade out and redirect
+      setTimeout(() => {
+        container.classList.add('fade-out');
+      }, 1500);
+
+      setTimeout(() => {
+        window.location.href = 'connexion.php';
+      }, 2000);
+    }
+
+    // Prevent form resubmission on page reload
+    if (window.history.replaceState) {
+      window.history.replaceState(null, null, window.location.href);
+    }
+  </script>
+</body>
+</html>

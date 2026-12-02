@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajouter un Utilisateur</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="snit.png" type="image/png" />
+  <style>
+  .animate-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlideIn 0.8s ease forwards;
+  }
+
+  @keyframes fadeSlideIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .error-message {
+    color: #ff4d4d;
+    font-size: 0.85em;
+    margin-top: 3px;
+    display: block;
+}
+
+input.error {
+    border: 1px solid #ff4d4d;
+    background-color: #fff5f5;
+}
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.password-wrapper i {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #999;
+}
+.logout-container {
+        margin-top: 70px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.logout-button {
+    background-color: #e74c3c;
+    color: white;
+    
+    padding: 6px 12px;
+    font-size: 17px;
+    border-radius: 6px;
+    text-decoration: none;
+   
+}
+
+.logout-button:hover {
+    background-color: #520606ff;
+}
+.required {
+  color: red;
+  font-weight: bold;
+}
+
+</style>
+  <script>
+    function animateAndSubmit(btn) {
+      btn.classList.add('clicked');
+      setTimeout(() => btn.closest('form').submit(), 500);
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <img src="snit.png" alt="Logo SNIT" class="logo-bg" />
+    <h1>Société Nationale Immobilière de Tunisie</h1>
+  </header>
+
+  <main>
+    <div class="animate-in">
+    <div class="form-card">
+      <h2>Ajouter un Utilisateur</h2>
+      <form action="ajout.php" method="post">
+        <label>Numéro de Carte (NumCIN) </label>
+        <input type="text" name="nci" id="nci" required />
+        <span class="error-message" id="nci-error"></span>
+
+        <label>Nom <span class="required">*</span></label>
+        <input type="text" name="nom" id="nom" required />
+        <span class="error-message" id="nom-error"></span>
+
+        <label>Prénom <span class="required">*</span></label>
+        <input type="text" name="prn" id="prn" required />
+        <span class="error-message" id="prn-error"></span>
+        
+<label for="motdepasse">Mot de passe  <span class="required">*</span></label>
+<div class="password-wrapper">
+  <input type="password" name="motdepasse" id="motdepasse" required />
+  <i class="fa-solid fa-eye-slash" id="togglePassword"></i>
+</div>
+<span class="error-message" id="motdepasse-error"></span>
+
+
+        <label>Type utilisateur  <span class="required">*</span></label>
+        <div class="radio-group">
+          <label class="radio-btn">
+            <input type="radio" name="type" value="Agent" class="role-btn" >👤Agent
+          </label>
+          <label class="radio-btn">
+            <input type="radio" name="type" value="technicien" class="role-btn">🛠️Technicien
+          </label>
+        </div>
+        <span class="error-message" id="type-error"></span>
+        <label>Matricule  <span class="required">*</span></label>
+        <input type="text" name="matricule" id="matricule" required />
+        <span class="error-message" id="matricule-error"></span>
+        <label>Téléphone</label>
+        <input type="text" name="tel" id="tel" required />
+        <span class="error-message" id="tel-error"></span>
+        <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
+               <button type="button" onclick="animateAndSubmit(this)" style="padding: 8px 16px; font-size: 17px;">Ajouter</button>
+                   
+                    <button style="padding: 8px 16px; font-size: 17px;" type="reset">Annuler</button>
+            </div>
+    
+       
+</div>
+      </form>
+    </div>
+    <div class="link-box" style="position: fixed; bottom: 20px; right: 20px;">
+  <a href="afficher.php">↪  Voir tous les utilisateurs</a>
+</div>
+ <div class="logout-container">
+    <a href="connexion.php" class="logout-button">Déconnexion</a>
+</div>  
+  </main>
+  <script>
+document.getElementById("togglePassword").addEventListener("click", function () {
+    const passwordInput = document.getElementById("motdepasse");
+    const icon = this;
+
+    
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    } else {
+       
+        passwordInput.type = "password";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    }
+});
+
+</script>
+<script>
+function validateForm() {
+    let hasError = false;
+    document.querySelectorAll(".error-message").forEach(span => span.textContent = "");
+    document.querySelectorAll("input").forEach(input => input.classList.remove("error"));
+
+    const nci = document.getElementById("nci").value.trim();
+    const nom = document.getElementById("nom").value;
+    const prn = document.getElementById("prn").value;
+    const motdepasse = document.getElementById("motdepasse").value;
+    const type = document.querySelector("input[name='type']:checked");
+    const matricule = document.getElementById("matricule").value.trim();
+    const tel = document.getElementById("tel").value.trim();
+    const regexNomPrenom = /^[A-Za-zÀ-ÿ\s]+$/;
+    const regexTel = /^\d{8}$/;
+    if (!nom || !regexNomPrenom.test(nom)) {
+        document.getElementById("nom-error").textContent = "⚠️ Nom invalide (lettres et espaces seulement)";
+        document.getElementById("nom").classList.add("error");
+        hasError = true;
+    }
+
+    if (!prn || !regexNomPrenom.test(prn)) {
+        document.getElementById("prn-error").textContent = "⚠️ Prénom invalide (lettres et espaces seulement)";
+        document.getElementById("prn").classList.add("error");
+        hasError = true;
+    }
+    if (!type) {
+        document.getElementById("type-error").textContent = "⚠️ Sélectionnez un type d'utilisateur";
+        hasError = true;
+    }
+
+    if (!matricule) {
+        document.getElementById("matricule-error").textContent = "⚠️ Matricule requis";
+        document.getElementById("matricule").classList.add("error");
+        hasError = true;
+    }
+   
+    
+    if (motdepasse==="") {
+        document.getElementById("motdepasse-error").textContent = "⚠️ Mot de passe requis";
+        document.getElementById("matricule").classList.add("error");
+        hasError = true;
+    }
+
+
+    return !hasError;
+}
+
+function animateAndSubmit() {
+    const form = document.querySelector("form");
+
+    if (validateForm()) {
+        document.querySelector(".form-card").classList.add("fade-out");
+        setTimeout(() => {
+            form.submit();
+        }, 500); 
+    }
+}
+
+document.querySelectorAll("input").forEach(input => {
+    input.addEventListener("input", () => {
+        input.classList.remove("error");
+        const errorSpan = document.getElementById(`${input.id}-error`);
+        if (errorSpan) {
+            errorSpan.textContent = "";
+        }
+    });
+});
+
+
+document.querySelectorAll("input[name='type']").forEach(radio => {
+    radio.addEventListener("change", () => {
+        document.getElementById("type-error").textContent = "";
+    });
+});
+
+</script>
+
+
+</body>
+</html>
+
+
+          

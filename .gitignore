@@ -1,0 +1,9 @@
+# Archives & OS files
+*.rar
+*.zip
+.DS_Store
+Thumbs.db
+
+# Uploaded test files
+uploads/demandes/*
+!uploads/demandes/.gitkeep
